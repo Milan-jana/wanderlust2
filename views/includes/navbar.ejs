@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+<!-- <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
     <div class="container-fluid">
     <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
@@ -8,9 +8,504 @@
     <div class="navbar-nav">
         <a class="nav-link" href="/">Home</a>
         <a class="nav-link" href="/listings">All listings</a>
-        <a class="nav-link" href="/listings/new">Add new listing</a>
+        <a class="nav-link" href="/listings/new">Add new listing</a> -->
         <!-- <a class="nav-link disabled" aria-disabled="true">Disabled</a> -->
+    <!-- </div>
+    <div class="navbar-nav ms-auto">
+        <% if(!currUser) { %>
+            <a class="nav-link" href="/signup">Sign up</a>
+            <a class="nav-link" href="/login">Log in</a>
+        <% } %> 
+        <% if(currUser) { %>
+            <a class="nav-link" href="/logout">Log out</a>
+        <% } %> 
     </div>
     </div>
 </div>
+</nav> -->
+
+
+
+
+<!-- <style>
+.search-btn {
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+}
+
+.search-btn:hover {
+    background-color: #fe424d;
+    color: #fff;
+}
+
+.search-btn i {
+    display: inline;
+    margin-right: 0.5rem;
+}
+
+.search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 1rem;
+}
+</style> -->
+
+<style>
+    /* Base Navbar Styles */
+.navbar {
+    background-color: #fff !important;
+    box-shadow: 0 2px 12px rgba(255, 56, 92, 0.07);
+    border-bottom: 1.5px solid #f3f3f3;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+/* Brand Styling */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fe424d !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.navbar-brand i {
+    font-size: 1.4rem;
+    color: #fe424d;
+}
+
+/* Nav Links */
+.navbar-nav .nav-link {
+    font-weight: 500;
+    color: #333;
+    margin: 0 0.4rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #fe424d;
+    transform: scale(1.05);
+}
+
+/* Highlight Buttons */
+.navbar-nav .nav-link b {
+    font-weight: 600;
+    color: #fe424d;
+}
+
+.navbar-nav .btn {
+    background: linear-gradient(90deg, #ff385c 60%, #ff7e5f 100%);
+    color: #fff !important;
+    font-weight: 600;
+    border: none;
+    border-radius: 25px;
+    padding: 0.4rem 1.2rem;
+    margin: 0 0.3rem;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 8px rgba(255, 56, 92, 0.1);
+}
+
+.navbar-nav .btn:hover {
+    background: linear-gradient(90deg, #ff7e5f 60%, #ff385c 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 12px rgba(255, 56, 92, 0.2);
+}
+
+/* Search Input and Button */
+.search-inp {
+    border-radius: 25px 0 0 25px;
+    border: none;
+    background-color: #f8f8f8;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    width: 250px;
+    max-width: 100%;
+    transition: background-color 0.2s;
+}
+
+.search-inp:focus {
+    outline: none;
+    background-color: #fff;
+    box-shadow: none;
+}
+
+.search-btn {
+    border-radius: 0 25px 25px 0;
+    background-color: #fe424d;
+    color: #fff;
+    border: none;
+    padding: 0 1rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+.search-btn:hover {
+    background-color: #ff7e5f;
+    transform: translateY(-1px);
+}
+
+.search-btn i {
+    margin-right: 0.4rem;
+}
+
+/* Responsive Styling */
+@media (max-width: 768px) {
+    .search-inp {
+        width: 150px;
+        font-size: 0.95rem;
+    }
+
+    .search-btn {
+        font-size: 0.95rem;
+        padding: 0 0.8rem;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 0.4rem;
+    }
+
+    .navbar-nav .btn,
+    .navbar-nav .nav-link {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .search-inp {
+        width: 120px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .search-btn {
+        font-size: 0.85rem;
+        padding: 0 0.6rem;
+    }
+
+    .navbar-toggler {
+        order: 2;
+        margin-left: auto;
+    }
+}
+
+</style>
+
+<!-- <style>
+    /* Navbar Styles extracted from navbar.ejs */
+.navbar,
+.navbar.navbar-expand-md {
+    background: #fff !important;
+    box-shadow: 0 2px 12px rgba(255, 56, 92, 0.07);
+    border-bottom: 1.5px solid #f3f3f3;
+}
+
+.navbar {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.input-group {
+    flex-wrap: nowrap;
+    width: 100%;
+    align-items: stretch;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 2px 8px rgba(254, 66, 77, 0.04);
+    overflow: hidden;
+}
+
+.search-input {
+    border-radius: 25px 0 0 25px;
+    border: none;
+    background: #f8f8f8;
+    color: #333;
+    box-shadow: none;
+    padding: 0.45rem 1.2rem;
+    font-size: 1.05rem;
+    height: 44px;
+    flex: 1 1 auto;
+}
+
+.search-input:focus {
+    outline: none;
+    background: #fff;
+    color: #222;
+    box-shadow: none;
+}
+
+.search-btn {
+    border-radius: 0 25px 25px 0;
+    background: linear-gradient(90deg, #fe424d 60%, #ff7e5f 100%);
+    color: #fff;
+    border: none;
+    box-shadow: none;
+    padding: 0 1.2rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.search-btn i {
+    margin: 0;
+    font-size: 1.2em;
+    vertical-align: middle;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-btn:hover {
+    background: linear-gradient(90deg, #ff7e5f 60%, #fe424d 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(254, 66, 77, 0.18);
+    transform: translateY(-2px) scale(1.03);
+}
+
+.navbar-nav {
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-collapse {
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+.mx-2 {
+    margin-left: 0.5rem !important;
+    margin-right: 0.5rem !important;
+}
+
+.navbar-brand {
+    color: #ff385c !important;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+}
+
+.navbar-brand img {
+    border-radius: 50%;
+    border: 2px solid #ff385c22;
+    background: #fff;
+}
+
+.navbar-brand-text {
+    display: inline;
+}
+
+.navbar-center-search {
+    flex: 1 1 0%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    order: 2;
+}
+
+.navbar .nav-link.btn {
+    background: linear-gradient(90deg, #ff385c 60%, #ffb2c1 100%);
+    color: #fff !important;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 2px 8px rgba(255, 56, 92, 0.10);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.navbar .nav-link.btn:hover {
+    background: linear-gradient(90deg, #ffb2c1 60%, #ff385c 100%);
+    color: #fff !important;
+    box-shadow: 0 4px 16px rgba(255, 56, 92, 0.18);
+}
+
+#logo {
+    font-family: 'Plus Jakarta Sans', 'Poppins', 'Manrope', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #ff385c !important;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px #ffb2c133;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#logo-brands {
+    border-radius: 50%;
+    border: 2.5px solid #ff385c44;
+    background: #fff;
+    height: 40px !important;
+    width: 40px !important;
+    margin-right: 0.6rem;
+    box-shadow: 0 2px 8px #ffb2c133;
+}
+
+@media (max-width: 576px) {
+    #logo {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+
+    #logo-brands {
+        height: 28px !important;
+        width: 28px !important;
+        margin-right: 0.3rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .search-input {
+        width: 120px;
+        max-width: 160px;
+    }
+
+    .search-btn {
+        font-size: 0.95rem;
+        padding: 0.3rem 0.7rem;
+    }
+
+    .navbar-nav .btn,
+    .navbar-nav form .btn {
+        font-size: 0.92rem !important;
+        padding: 0.3rem 0.9rem !important;
+        border-radius: 0.7rem !important;
+        margin: 0.2rem 0.2rem !important;
+        min-width: 90px;
+        max-width: 140px;
+    }
+
+    .navbar-nav {
+        width: 100%;
+        justify-content: center !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .search-input {
+        width: 100px;
+        max-width: 120px;
+    }
+
+    .navbar-center-search {
+        order: 3;
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        gap: 0.3rem;
+        width: 100%;
+    }
+
+    .navbar-collapse {
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    .input-group {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .mx-2 {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        margin-bottom: 0.5rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .navbar-brand-text {
+        display: none !important;
+    }
+
+    .search-input {
+        width: 90px;
+        max-width: 100px;
+        font-size: 0.92rem;
+    }
+
+    .search-btn {
+        font-size: 0.9rem;
+        padding: 0.25rem 0.6rem;
+    }
+
+    .navbar-nav .btn,
+    .navbar-nav form .btn {
+        min-width: 250px;
+        max-width: 250px;
+        font-size: 0.95rem !important;
+        padding: 0.35rem 0.7rem !important;
+        border-radius: 1.5rem !important;
+        margin: 0.2rem 0.2rem !important;
+        display: block;
+        text-align: center;
+    }
+}
+
+.navbar-toggler {
+    order: 3;
+    margin-left: auto;
+}
+
+@media (min-width: 768px) {
+    .navbar-toggler {
+        order: 2;
+        margin-left: 0;
+    }
+}
+</style> -->
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+    <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+        <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+        </div>
+
+        <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search">
+            <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations">
+            <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+        </form>
+        </div>
+
+        <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        <% if(!currUser) { %>
+            <a class="nav-link" href="/signup"><b>Sign up</b></a>
+            <a class="nav-link" href="/login"><b>Log in</b></a>
+        <% } %>
+        <% if(currUser) { %>
+            <a class="nav-link" href="/logout"><b>Log out</b></a>
+        <% } %>
+        </div>
+
+    </div>
+    </div>
 </nav>
+
